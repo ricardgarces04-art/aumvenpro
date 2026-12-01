@@ -241,18 +241,28 @@ async function claveOk(v){
 async function syncBloqueosFromSupabase(){
   try{
     if(!SUPABASE_ARRIENDO_KEY || SUPABASE_ARRIENDO_KEY.indexOf('TU-ANON')!==-1) return;
-    const r = await fetch(SUPABASE_ARRIENDO_URL + '/rest/v1/rpc/tongoy_fechas_ocupadas', {method:'POST', headers:{'apikey':SUPABASE_ARRIENDO_KEY,'Authorization':'Bearer '+SUPABASE_ARRIENDO_KEY,'Content-Type':'application/json'}, body: JSON.stringify({})});
+    // CORREGIDO: usar tongoy_listar_reservas que SI trae la reserva, y expandir cada rango dia por dia
+    // La salida NO se bloquea, porque ese dia la casa queda libre para el siguiente huesped.
+    const r = await fetch(SUPABASE_ARRIENDO_URL + '/rest/v1/rpc/tongoy_listar_reservas', {method:'POST', headers:{'apikey':SUPABASE_ARRIENDO_KEY,'Authorization':'Bearer '+SUPABASE_ARRIENDO_KEY,'Content-Type':'application/json'}, body: JSON.stringify({})});
     const data = await r.json();
     if(!Array.isArray(data)) return;
-    // La funcion puede devolver fechas como strings o como objetos {fecha} / {entrada,salida}
     const lista=[];
+    const fmtLocal = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
     data.forEach(item=>{
-      if(typeof item==='string'){ lista.push({fecha:item, motivo:'Reservado'}); }
-      else if(item && item.fecha){ lista.push({fecha:item.fecha, motivo: item.motivo||'Reservado'}); }
-      else if(item && item.entrada){ lista.push({fecha:item.entrada, motivo: item.nombre||'Reservado'}); }
+      if(item && item.entrada && item.salida){
+        const ini = new Date(item.entrada + 'T12:00:00');
+        const fin = new Date(item.salida + 'T12:00:00');
+        // Bloquear desde entrada hasta el dia antes de la salida
+        for(let d=new Date(ini); d < fin; d.setDate(d.getDate()+1)){
+          lista.push({fecha: fmtLocal(d), motivo: item.nombre || 'Reservado'});
+        }
+      } else if(item && item.fecha){
+        lista.push({fecha:item.fecha, motivo: item.motivo||'Reservado'});
+      } else if(typeof item==='string'){
+        lista.push({fecha:item, motivo:'Reservado'});
+      }
     });
     if(lista.length>0){
-      // Mezcla con los locales sin duplicar, manteniendo el orden por fecha
       const locales = JSON.parse(localStorage.getItem('bloqueosTongoyV1')||'[]');
       const map={}; locales.concat(lista).forEach(b=>{ map[b.fecha]=b; });
       const merged=Object.values(map).sort((a,b)=> a.fecha.localeCompare(b.fecha));
