@@ -211,7 +211,57 @@ let cur=new Date(2026,9,1);
 let selStart=null, selEnd=null;
 let modoDueno=false;
 const claveHash="679b3fe58ea4b7378c418d79dbe3e89efb352ae7ea58f293a356e6c38e20f1f1";
-async function claveOk(v){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')===claveHash;}catch(e){return false;}}
+// --- AUMVEN: conexion claves (aumven-pro-db) y reservas (arriendo-confiable) ---
+// REEMPLAZAR estas 4 lineas con tus datos reales de Settings > API Keys (anon / publishable). No usar service_role.
+const SUPABASE_CLAVES_URL = 'https://wfosczhszouukypsvasx.supabase.co';
+const SUPABASE_CLAVES_KEY = 'sb_publishable__ezeyIndD2_mAfAFIWNHtA_JaPXkRql';
+const SUPABASE_ARRIENDO_URL = 'https://xjsyedsfgwqiigyomtzj.supabase.co';
+const SUPABASE_ARRIENDO_KEY = 'sb_publishable_TIAweco-FUWQYaXNJ2u4eg_M7SDEhRe';
+async function claveOk(v){
+  // 1) Intenta con Supabase (admin_claves, negocio_id = tongoy)
+  try{
+    if(SUPABASE_CLAVES_KEY && SUPABASE_CLAVES_KEY.indexOf('TU-ANON')===-1){
+      const r = await fetch(SUPABASE_CLAVES_URL + '/rest/v1/rpc/verificar_admin', {method:'POST', headers:{'apikey':SUPABASE_CLAVES_KEY,'Authorization':'Bearer '+SUPABASE_CLAVES_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_negocio:'tongoy', p_clave:v})});
+      const d = await r.json();
+      if(d===true) return true;
+    }
+  }catch(e){}
+  // 2) Fallback: hash local actual, para no quedar bloqueado mientras configuras las keys
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')===claveHash;}catch(e){return false;}
+}
+// --- FIN conexion claves ---
+// Sincroniza bloqueos desde tongoy_fechas_ocupadas (Supabase) y los deja en memoria + localStorage como respaldo
+async function syncBloqueosFromSupabase(){
+  try{
+    if(!SUPABASE_ARRIENDO_KEY || SUPABASE_ARRIENDO_KEY.indexOf('TU-ANON')!==-1) return;
+    const r = await fetch(SUPABASE_ARRIENDO_URL + '/rest/v1/rpc/tongoy_fechas_ocupadas', {method:'POST', headers:{'apikey':SUPABASE_ARRIENDO_KEY,'Authorization':'Bearer '+SUPABASE_ARRIENDO_KEY,'Content-Type':'application/json'}, body: JSON.stringify({})});
+    const data = await r.json();
+    if(!Array.isArray(data)) return;
+    // La funcion puede devolver fechas como strings o como objetos {fecha} / {entrada,salida}
+    const lista=[];
+    data.forEach(item=>{
+      if(typeof item==='string'){ lista.push({fecha:item, motivo:'Reservado'}); }
+      else if(item && item.fecha){ lista.push({fecha:item.fecha, motivo: item.motivo||'Reservado'}); }
+      else if(item && item.entrada){ lista.push({fecha:item.entrada, motivo: item.nombre||'Reservado'}); }
+    });
+    if(lista.length>0){
+      // Mezcla con los locales sin duplicar, manteniendo el orden por fecha
+      const locales = JSON.parse(localStorage.getItem('bloqueosTongoyV1')||'[]');
+      const map={}; locales.concat(lista).forEach(b=>{ map[b.fecha]=b; });
+      const merged=Object.values(map).sort((a,b)=> a.fecha.localeCompare(b.fecha));
+      localStorage.setItem('bloqueosTongoyV1', JSON.stringify(merged));
+      try{renderBloqueos(); render();}catch(e){}
+    }
+  }catch(e){ console.log('sync bloqueos', e); }
+}
+setTimeout(()=>{ syncBloqueosFromSupabase(); }, 800);
+async function guardarBloqueoEnSupabase(fecha, motivo){
+  try{
+    if(!SUPABASE_ARRIENDO_KEY || SUPABASE_ARRIENDO_KEY.indexOf('TU-ANON')!==-1) return;
+    await fetch(SUPABASE_ARRIENDO_URL + '/rest/v1/rpc/tongoy_guardar', {method:'POST', headers:{'apikey':SUPABASE_ARRIENDO_KEY,'Authorization':'Bearer '+SUPABASE_ARRIENDO_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_entrada:fecha, p_salida:fecha, p_nombre:motivo||'Bloqueo', p_telefono:'', p_total:0, p_abono:0, p_notas:'Bloqueo desde pagina Tongoy'})});
+  }catch(e){ console.log('guardar bloqueo', e); }
+}
+
 
 function altaDesde(){const v=(document.getElementById('pAltaDesde')?.value)||'2026-12-11'; const a=v.split('-').map(Number); return new Date(a[0],a[1]-1,a[2]);}
 function priceFor(d){const wd=d.getDay(); const lj=(wd>=1&&wd<=4); const alta=d>=altaDesde(); const p1=parseInt(document.getElementById('p1')?.value)||75000; const p2=parseInt(document.getElementById('p2')?.value)||85000; const b1=parseInt(document.getElementById('pb1')?.value)||55000; const b2=parseInt(document.getElementById('pb2')?.value)||70000; return alta?(lj?p1:p2):(lj?b1:b2);}
@@ -452,7 +502,10 @@ setModo = function(on){
 
 // 🔒 BLOQUEOS - Aseo / Yo ocupado
 function loadBloqueos(){try{const v=localStorage.getItem('bloqueosTongoyV1'); if(v!==null) return JSON.parse(v)||[]; return window.__bloqPub||[];}catch(e){return window.__bloqPub||[];}}
-function saveBloqueos(l){localStorage.setItem('bloqueosTongoyV1', JSON.stringify(l)); renderBloqueos(); render();}
+function saveBloqueos(l){localStorage.setItem('bloqueosTongoyV1', JSON.stringify(l)); renderBloqueos(); render();
+  // Si es un bloqueo nuevo de 1 dia, intentarlo en Supabase en segundo plano
+  try{ const ultimo = l[l.length-1]; if(ultimo && ultimo.fecha){ guardarBloqueoEnSupabase(ultimo.fecha, ultimo.motivo); } }catch(e){}
+}
 function isBloqueado(dateStr){const list=loadBloqueos(); return list.find(b=>b.fecha===dateStr);}
 function renderBloqueos(){
   const div=document.getElementById('listaBloqueos');
