@@ -92,6 +92,13 @@ body{font-family:system-ui,sans-serif;background:#F5F1E8}
 
 <div id="panelDueno" class="hidden mx-3 bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 mb-3">
 <div class="text-[11px] font-bold text-amber-900">🔧 MODO DUEÑO - Edición (solo tú ves)</div>
+<div class="mt-3 bg-white border-2 border-amber-400 rounded-xl p-3">
+  <div class="text-[12px] font-bold">📋 Mis Reservas - desde Supabase (solo tú ves)</div>
+  <div class="text-[10px] text-gray-500">No tienes que entrar a Supabase para revisar. Aquí aparecen nombre, fechas, total, abono y saldo.</div>
+  <div id="listaMisReservas" class="mt-2 text-[11px]">Cargando reservas...</div>
+  <button id="btnRecargarReservas" type="button" class="mt-2 bg-amber-400 text-black rounded-lg px-3 py-1 text-[11px] font-bold">🔄 Recargar reservas</button>
+</div>
+
 <button id="btnDatosJson" type="button" class="mt-2 bg-amber-400 text-black rounded-lg px-2 py-1 text-[11px] font-bold">📤 Descargar datos.json (para publicar precios y fechas)</button>
 <div class="grid grid-cols-2 gap-2 mt-2 text-[11px]">
 <label>ALTA Lun-Jue $<input id="p1" type="number" value="75000" class="w-20 border rounded px-1"></label>
@@ -214,9 +221,9 @@ const claveHash="679b3fe58ea4b7378c418d79dbe3e89efb352ae7ea58f293a356e6c38e20f1f
 // --- AUMVEN: conexion claves (aumven-pro-db) y reservas (arriendo-confiable) ---
 // REEMPLAZAR estas 4 lineas con tus datos reales de Settings > API Keys (anon / publishable). No usar service_role.
 const SUPABASE_CLAVES_URL = 'https://wfosczhszouukypsvasx.supabase.co';
-const SUPABASE_CLAVES_KEY = 'sb_publishable__ezeyIndD2_mAfAFIWNHtA_JaPXkRql';
-const SUPABASE_ARRIENDO_URL = 'https://xjsyedsfgwqiigyomtzj.supabase.co';
-const SUPABASE_ARRIENDO_KEY = 'sb_publishable_TIAweco-FUWQYaXNJ2u4eg_M7SDEhRe';
+const SUPABASE_CLAVES_KEY = 'TU-ANON-KEY-DE-AUMVEN-PRO-DB';
+const SUPABASE_ARRIENDO_URL = 'TU-PROJECT-URL-DE-ARRIENDO-CONFIABLE';
+const SUPABASE_ARRIENDO_KEY = 'TU-ANON-KEY-DE-ARRIENDO-CONFIABLE';
 async function claveOk(v){
   // 1) Intenta con Supabase (admin_claves, negocio_id = tongoy)
   try{
@@ -255,6 +262,31 @@ async function syncBloqueosFromSupabase(){
   }catch(e){ console.log('sync bloqueos', e); }
 }
 setTimeout(()=>{ syncBloqueosFromSupabase(); }, 800);
+
+async function cargarMisReservas(){
+  const div=document.getElementById('listaMisReservas');
+  if(!div) return;
+  try{
+    if(!SUPABASE_ARRIENDO_KEY || SUPABASE_ARRIENDO_KEY.indexOf('TU-ANON')!==-1){ div.innerHTML='Faltan las llaves de Supabase en el archivo.'; return; }
+    const r = await fetch(SUPABASE_ARRIENDO_URL + '/rest/v1/rpc/tongoy_listar_reservas', {method:'POST', headers:{'apikey':SUPABASE_ARRIENDO_KEY,'Authorization':'Bearer '+SUPABASE_ARRIENDO_KEY,'Content-Type':'application/json'}, body: JSON.stringify({})});
+    const data = await r.json();
+    if(!Array.isArray(data) || data.length===0){ div.innerHTML='<div class="text-gray-500">Sin reservas guardadas todavía.</div>'; return; }
+    const fmt = n => '$' + Number(n||0).toLocaleString('es-CL');
+    div.innerHTML = data.map(x=>{
+      const saldo = Number(x.total||0) - Number(x.abono||0);
+      const tel = (x.telefono||'').replace(/[^0-9+]/g,'');
+      const wsp = tel ? `https://wa.me/${tel.replace('+','')}` : '#';
+      return `<div class="border rounded-lg p-2 mb-2 bg-amber-50">
+        <div class="font-bold">${x.nombre||'Sin nombre'}</div>
+        <div>📅 ${x.entrada} → ${x.salida}</div>
+        <div>Total: <b>${fmt(x.total)}</b> &nbsp; Abono: <b>${fmt(x.abono)}</b> &nbsp; Saldo: <b>${fmt(saldo)}</b></div>
+        <div class="text-gray-500">${x.notas||''}</div>
+        ${tel ? `<a href="${wsp}" target="_blank" class="inline-block mt-1 bg-green-500 text-white px-2 py-1 rounded-full text-[11px] font-bold">💬 WhatsApp ${x.telefono}</a>` : ''}
+      </div>`;
+    }).join('');
+  }catch(e){ div.innerHTML='No se pudo cargar. Revisa que la función tongoy_listar_reservas exista en Supabase.'; }
+}
+document.getElementById('btnRecargarReservas')?.addEventListener('click', ()=>{ cargarMisReservas(); });
 async function guardarBloqueoEnSupabase(fecha, motivo){
   try{
     if(!SUPABASE_ARRIENDO_KEY || SUPABASE_ARRIENDO_KEY.indexOf('TU-ANON')!==-1) return;
@@ -748,7 +780,7 @@ document.getElementById('btnDatosJson')?.addEventListener('click',()=>{
 function _mostrarBotonDueno(){ try{ const h=(location.hash||'').toLowerCase(); const b=document.getElementById('toggleDueno'); if(b) b.style.display=(h.indexOf('dueno')>-1||h.indexOf('dueño')>-1||h.indexOf('due%c3%b1o')>-1)?'':'none'; }catch(e){} }
 _mostrarBotonDueno(); window.addEventListener('hashchange',_mostrarBotonDueno);
 const _setModoFinal=setModo;
-setModo=function(on){ _setModoFinal(on); document.body.classList.toggle('dueno-on',!!on); };
+setModo=function(on){ _setModoFinal(on); document.body.classList.toggle('dueno-on',!!on); if(on){ setTimeout(()=>{ cargarMisReservas(); }, 500); } };
 cargarDatosPublicos();
 </script>
 <div style="background:#08050F; color:#9CA3AF; padding:16px 12px; text-align:center; font-size:10px; margin-top:20px;">
