@@ -199,6 +199,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
   padding:2rem 1.5rem;font-size:.8rem;line-height:1.8}
 .footer strong{color:#fff}
 </style>
+<style>#validacion-express-final label, #validacion-express-final .ve-consent{text-transform:none !important;letter-spacing:normal !important;text-align:left !important}</style>
 </head>
 <body>
 
@@ -235,6 +236,15 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
       <div class="hero-stat"><div class="hero-stat-v">100%</div><div class="hero-stat-l">Verificado</div></div>
       <div class="hero-stat"><div class="hero-stat-v">$0</div><div class="hero-stat-l">Para comenzar</div></div>
       <div class="hero-stat"><div class="hero-stat-v">Chile</div><div class="hero-stat-l">Cobertura nacional</div></div>
+    </div>
+  </div>
+
+
+  <!-- LEY 21.719 - BANNER -->
+  <div class="section" style="padding-top:0">
+    <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:16px;padding:1.2rem 1.4rem;line-height:1.65">
+      <div style="font-weight:900;color:#92400e">🚨 Con la Ley N° 21.719 de Protección de Datos (vigente desde el 1 de diciembre) ya nadie puede mostrarte el nombre del dueño.</div>
+      <div style="font-size:.9rem;color:#431407;margin-top:.4rem">Por eso Arriendo Confiable verifica por ti, sin divulgar datos: cotejamos lo que tú ya tienes y te decimos si coincide o no. <b>Validación Express en máx. 2 horas - $5.000.</b> El objetivo principal sigue siendo Arriendo Confiable con suscripción: cuando tengamos la base, arriendas directo sin comisiones.</div>
     </div>
   </div>
 
@@ -291,12 +301,12 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
     </div>
   </div>
 
-  <!-- VERIFICACIÓN EXPRESS -->
+  <!-- VALIDACIÓN EXPRESS -->
   <div style="background:linear-gradient(135deg,#0f172a,#0e7490);padding:3rem 1.5rem">
     <div class="section" style="padding:0;max-width:680px">
       <div style="text-align:center;margin-bottom:2rem">
         <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:100px;color:#a5f3fc;font-size:.75rem;font-weight:800;padding:.3rem 1rem;margin-bottom:1rem">⚡ DISPONIBLE AHORA</div>
-        <h2 style="font-family:'Fredoka One',cursive;font-size:1.9rem;color:#fff;margin-bottom:.6rem">Verificación Express</h2>
+        <h2 style="font-family:'Fredoka One',cursive;font-size:1.9rem;color:#fff;margin-bottom:.6rem">Validación Express</h2>
         <p style="color:rgba(255,255,255,.8);font-size:.95rem;font-weight:600;line-height:1.65;max-width:500px;margin:0 auto">¿Vas a cerrar un arriendo de temporada?<br>Verifica al arrendador <strong style="color:#a5f3fc">antes de transferir</strong> — por solo $5.000.</p>
       </div>
 
@@ -309,11 +319,11 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
         <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:1.2rem;text-align:center">
           <div style="font-size:1.8rem;margin-bottom:.4rem">🏠</div>
           <div style="color:#fff;font-weight:800;font-size:.88rem;margin-bottom:.2rem">Propiedad real</div>
-          <div style="color:rgba(255,255,255,.6);font-size:.78rem">Rol SII a nombre del dueño</div>
+          <div style="color:rgba(255,255,255,.6);font-size:.78rem">Rol SII coincide con la dirección</div>
         </div>
         <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:1.2rem;text-align:center">
           <div style="font-size:1.8rem;margin-bottom:.4rem">⏱️</div>
-          <div style="color:#fff;font-weight:800;font-size:.88rem;margin-bottom:.2rem">24 horas</div>
+          <div style="color:#fff;font-weight:800;font-size:.88rem;margin-bottom:.2rem">Máx. 2 horas<br><span style="font-size:.7rem">de 9:00 a 21:00 hrs.</span></div>
           <div style="color:rgba(255,255,255,.6);font-size:.78rem">Informe por WhatsApp</div>
         </div>
       </div>
@@ -323,11 +333,10 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
           <div style="font-family:'Fredoka One',cursive;font-size:2.2rem;color:#a5f3fc">$5.000</div>
           <div style="color:rgba(255,255,255,.7);font-size:.8rem;font-weight:700">por verificación · pago por transferencia</div>
         </div>
-        <a href="https://wa.me/56931341245?text=Hola,%20quiero%20verificar%20a%20un%20arrendador%20de%20temporada.%20¿Cómo%20funciona%3F"
-           target="_blank"
-           style="display:inline-flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;border:none;border-radius:100px;padding:.9rem 1.8rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;text-decoration:none;transition:all .2s;white-space:nowrap">
-          📲 Verificar ahora por WhatsApp
-        </a>
+        <button onclick="document.getElementById('form-validacion-express').scrollIntoView({behavior:'smooth'})"
+           style="display:inline-flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;border:none;border-radius:100px;padding:.9rem 1.8rem;font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;cursor:pointer;white-space:nowrap">
+          ⬇️ Completar formulario abajo
+        </button>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
@@ -338,7 +347,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
           <span>✅</span> Arriendos de temporada, diario y mensual
         </div>
         <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:.7rem 1rem;font-size:.8rem;color:rgba(255,255,255,.7);display:flex;gap:.5rem;align-items:center">
-          <span>✅</span> Informe en 24 hrs hábiles
+          <span>✅</span> Informe en máx. 2 horas, de 9:00 a 21:00 hrs. Fuera de ese horario, a primera hora de la mañana
         </div>
         <div style="background:rgba(255,255,255,.05);border-radius:10px;padding:.7rem 1rem;font-size:.8rem;color:rgba(255,255,255,.7);display:flex;gap:.5rem;align-items:center">
           <span>✅</span> Sin registro previo necesario
@@ -347,50 +356,59 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
     </div>
   </div>
 
-  <!-- CTA LISTA ESPERA -->
-  <div class="section" style="max-width:640px">
-    <h2 class="section-title">🚀 Únete a la lista de espera</h2>
-    <p class="section-sub">Sé de los primeros en acceder. Los primeros 20 usuarios obtienen <strong>1 mes gratis</strong>.</p>
-    <div class="form-card" style="margin-top:1.5rem;scroll-margin-top:20px">
-      <div id="espera-alert"></div>
-      <div class="row2">
-        <div>
-          <label>Tu nombre</label>
-          <input type="text" id="esp-nombre" placeholder="María González">
-        </div>
-        <div>
-          <label>Email</label>
-          <input type="text" id="esp-email" placeholder="maria@email.com">
-        </div>
+
+
+  <!-- VALIDACION EXPRESS - FORMULARIO REAL -->
+  <div class="section" id="form-validacion-express" style="padding:1.5rem 1.2rem">
+    <div style="max-width:700px;margin:0 auto;background:#fff;border-radius:16px;padding:1.6rem;box-shadow:0 4px 16px rgba(15,23,42,.06)">
+      <div style="font-weight:900;color:#0e7490;font-size:1.1rem">Para pedir Validación Express por WhatsApp, completa acá:</div>
+      <p style="font-size:.88rem;color:#64748b;margin-top:.3rem">Validación Express $5.000 por una vez. Informe en máx. 2 horas, de 9:00 a 21:00 hrs. Fuera de ese horario, a primera hora de la mañana. No es suscripción.</p>
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">1. Tu nombre</label>
+      <input type="text" id="ve2-nombre" placeholder="Ej: María González" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">2. Tu WhatsApp</label>
+      <input type="text" id="ve2-wsp" placeholder="+56 9 1234 5678" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">3. Dirección exacta a verificar</label>
+      <input type="text" id="ve2-dir" placeholder="Ej: Av. Libertad 123, Viña del Mar" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">4. RUT al que le vas a transferir - DEBE SER EL DUEÑO DE LA PROPIEDAD (si lo tienes)</label>
+      <input type="text" id="ve2-rut" placeholder="11.111.111-1" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">5. Nombre que te dieron para transferir</label>
+      <input type="text" id="ve2-nomtrans" placeholder="Ej: Juan Pérez - nombre para depositar" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+      <p style="font-size:.82rem;color:#64748b;margin-top:.3rem">Lo cotejamos, no lo divulgamos. Solo decimos: Coincide / No coincide. IMPORTANTE: La persona a quien le transfieres debe ser el dueño registrado de la propiedad, o una persona autorizada por el dueño con poder. Si le transfieres a otra persona, no está verificado.</p>
+
+      <label style="display:block;font-weight:800;font-size:.85rem;margin:1rem 0 .3rem;text-transform:none;letter-spacing:normal">6. Link o foto de la publicación (opcional)</label>
+      <input type="text" id="ve2-link" placeholder="Pega el link de Facebook / Marketplace / Yapo" style="width:100%;padding:.75rem .9rem;border:1.5px solid #e2e8f0;border-radius:10px;font-size:.95rem">
+
+      <div style="background:#f8fafc;border-radius:12px;padding:1rem;margin-top:1.1rem;font-size:.88rem;line-height:1.7">
+        <b>Google Maps:</b> ¿La dirección existe? Street View: ¿La fachada coincide? Guardamos captura como evidencia. SII por dirección: ¿Tiene Rol? Solo Sí / No. Google Lens: ¿Fotos duplicadas?
       </div>
-      <div class="row2">
-        <div>
-          <label>Teléfono (opcional)</label>
-          <input type="text" id="esp-tel" placeholder="+56 9 1234 5678">
-        </div>
-        <div>
-          <label>Soy</label>
-          <select id="esp-rol">
-            <option value="arrendador">🏠 Arrendador</option>
-            <option value="arrendatario">🔍 Arrendatario</option>
-            <option value="ambos">🤝 Ambos</option>
-          </select>
-        </div>
+
+      <div style="display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;line-height:1.6;margin-top:1rem;text-align:left;text-transform:none">
+        <input type="checkbox" id="ve2-consent" style="margin-top:.25rem;flex-shrink:0;width:18px;height:18px">
+        <span style="text-transform:none;text-align:left">Acepto que Arriendo Confiable guarde mis datos de contacto para avisarme de arriendos verificados y para construir la base de arrendadores y arrendatarios. Puedo pedir que me borren cuando quiera.</span>
       </div>
-      <label>Región</label>
-      <select id="esp-region" style="margin-bottom:.85rem">
-        <option value="V Region">V Región de Valparaíso</option>
-        <option value="RM">Región Metropolitana</option>
-        <option value="VI Region">VI Región O'Higgins</option>
-        <option value="Otra">Otra región</option>
-      </select>
-      <button class="btn btn-primary" id="esp-btn" onclick="registrarEspera()">
-        ✉️ Quiero ser de los primeros
-      </button>
+
+      <button onclick="enviarVE2()" style="width:100%;border:none;border-radius:100px;padding:.95rem;background:#059669;color:#fff;font-weight:900;font-size:.95rem;cursor:pointer;margin-top:1.1rem">📲 Pedir Validación Express por WhatsApp - $5.000</button>
+      <p style="font-size:.82rem;color:#64748b;margin-top:.7rem;text-align:center">Informe en máx. 2 horas, de 9:00 a 21:00 hrs. Fuera de ese horario, a primera hora de la mañana. No mostramos nombres de propietarios. La suscripción mensual va aparte, en Planes.</p>
     </div>
   </div>
-
-</div>
+  <script>
+  function enviarVE2(){
+    var n=document.getElementById('ve2-nombre').value.trim();
+    var w=document.getElementById('ve2-wsp').value.trim();
+    var d=document.getElementById('ve2-dir').value.trim();
+    var r=document.getElementById('ve2-rut').value.trim();
+    var nt=document.getElementById('ve2-nomtrans').value.trim();
+    var l=document.getElementById('ve2-link').value.trim();
+    if(!n||!d){alert('Completa tu nombre y la dirección a verificar.');return;}
+    var msg='Hola, quiero Validación Express ($5.000)\n\nMi nombre: '+n+'\nMi WhatsApp: '+w+'\nDirección a verificar: '+d+'\nRUT del arrendador: '+(r||'No lo tengo')+'\nNombre para transferir (DEBE SER EL DUEÑO): '+(nt||'No me lo dio')+'\nLink publicación: '+(l||'Sin link');
+    window.open('https://wa.me/56931341245?text='+encodeURIComponent(msg),'_blank');
+  }
+  </script>
 
 <!-- ══════════════════════════════════════════════════════ -->
 <!-- SCREEN: REGISTRO -->
@@ -450,7 +468,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
         </div>
       </div>
       <label>RUT</label>
-      <input type="text" id="reg-rut" placeholder="12.345.678-9" maxlength="12" oninput="onRutInput()">
+      <input type="text" id="reg-rut" placeholder="11.111.111-1" maxlength="12" oninput="onRutInput()">
       <div id="reg-rut-feedback" style="font-size:.78rem;margin:-.5rem 0 .75rem;min-height:1rem"></div>
       <label>Email</label>
       <input type="text" id="reg-email" placeholder="maria@email.com">
@@ -532,9 +550,21 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
           <label>Región</label>
           <select id="f-region" onchange="filtrarPropiedades()">
             <option value="">Todo Chile</option>
+            <option value="XV Region">XV Región de Arica y Parinacota</option>
+            <option value="I Region">I Región de Tarapacá</option>
+            <option value="II Region">II Región de Antofagasta</option>
+            <option value="III Region">III Región de Atacama</option>
             <option value="IV Region">IV Región de Coquimbo</option>
-            <option value="V Region">V Región</option>
+            <option value="V Region">V Región de Valparaíso</option>
             <option value="RM">Región Metropolitana</option>
+            <option value="VI Region">VI Región O'Higgins</option>
+            <option value="VII Region">VII Región del Maule</option>
+            <option value="VIII Region">VIII Región del Biobío</option>
+            <option value="IX Region">IX Región de La Araucanía</option>
+            <option value="XIV Region">XIV Región de Los Ríos</option>
+            <option value="X Region">X Región de Los Lagos</option>
+            <option value="XI Region">XI Región de Aysén</option>
+            <option value="XII Region">XII Región de Magallanes</option>
           </select>
         </div>
         <div>
@@ -710,7 +740,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
     <div class="form-card" style="max-width:900px;margin:0 auto 1.5rem">
       <div class="form-title">🔍 Consulta un RUT antes de transferir</div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <input type="text" id="bus-rut" placeholder="12.345.678-9" maxlength="12" style="flex:1;min-width:180px;margin-bottom:0" oninput="onRutBuscarInput()" onkeydown="if(event.key==='Enter'){buscarRut()}">
+        <input type="text" id="bus-rut" placeholder="11.111.111-1" maxlength="12" style="flex:1;min-width:180px;margin-bottom:0" oninput="onRutBuscarInput()" onkeydown="if(event.key==='Enter'){buscarRut()}">
         <button class="btn btn-primary" id="bus-btn" onclick="buscarRut()">Buscar</button>
       </div>
       <div id="bus-feedback" style="font-size:.78rem;margin:.4rem 0 0;min-height:1rem"></div>
@@ -733,7 +763,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
         </select>
 
         <label>RUT de quien recibió el dinero</label>
-        <input type="text" id="rep-rut" placeholder="12.345.678-9" maxlength="12" oninput="onRutReporteInput()">
+        <input type="text" id="rep-rut" placeholder="11.111.111-1" maxlength="12" oninput="onRutReporteInput()">
         <div id="rep-rut-feedback" style="font-size:.78rem;margin:-.5rem 0 .75rem;min-height:1rem"></div>
 
         <label>Descripción de lo ocurrido</label>
@@ -794,6 +824,16 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 <!-- ══════════════════════════════════════════════════════ -->
 <!-- SCREEN: PLANES -->
 <!-- ══════════════════════════════════════════════════════ -->
+
+  <!-- CONFIDENCIALIDAD LEY 21.719 -->
+  <div class="section">
+    <div style="max-width:760px;margin:0 auto;background:#fff;border:1.5px solid rgba(14,116,144,.2);border-radius:16px;padding:1.3rem 1.4rem;line-height:1.7">
+      <div style="font-weight:900;color:#0e7490">🔒 Tus datos son confidenciales por la Ley N° 21.719</div>
+      <p style="font-size:.92rem;margin-top:.4rem">Solo los usamos para verificar tu identidad y titularidad. <b>Una vez verificado, las fotos de tus documentos (carnet, certificado) son dadas de baja y eliminadas.</b> Solo guardamos: que estás verificado, fecha de verificación y sello azul. Nada más.</p>
+      <p style="font-size:.92rem;margin-top:.6rem"><b>Arrendatario también se verifica:</b> Carnet ambos lados + selfie con carnet. Así el arrendador sabe quién arrienda. Sin verificación, no puedes postular a propiedades verificadas.</p>
+    </div>
+  </div>
+
 <div class="screen" id="screen-planes">
   <div class="section">
     <h2 class="section-title">💳 Planes y Precios</h2>
@@ -818,7 +858,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
         <div style="background:var(--ac);color:#fff;font-size:.68rem;font-weight:800;
           border-radius:100px;padding:.15rem .6rem;display:inline-block;margin-bottom:.5rem">⭐ RECOMENDADO</div>
         <div class="plan-nombre">Arrendatario Pro</div>
-        <div class="plan-precio">$4.990</div>
+        <div class="plan-precio">$2.990</div>
         <div class="plan-periodo">por mes</div>
         <div class="plan-feature">Todo lo gratuito</div>
         <div class="plan-feature">Ver datos de contacto</div>
@@ -832,7 +872,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 
       <div class="plan-card">
         <div class="plan-nombre">Arrendador Pro</div>
-        <div class="plan-precio">$7.990</div>
+        <div class="plan-precio">$5.990</div>
         <div class="plan-periodo">por mes</div>
         <div class="plan-feature">Publicar hasta 5 propiedades</div>
         <div class="plan-feature">Sello de verificado destacado</div>
@@ -846,7 +886,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
     </div>
 
     <div class="alert alert-info" style="max-width:600px;margin:0 auto;text-align:center">
-      🎁 <strong>Lanzamiento especial:</strong> Los primeros 20 usuarios obtienen 1 mes gratis del plan que elijan.
+      🎁 <strong>Lanzamiento especial:</strong> Piloto lanzamiento: Los primeros 20 arrendadores + 20 arrendatarios obtienen 1 mes gratis - Piloto Diciembre del plan que elijan.
       <a href="#" onclick="mostrarScreen('inicio');document.getElementById('esp-nombre').focus()" style="color:var(--ac);font-weight:800"> Únete a la lista de espera →</a>
     </div>
   </div>
@@ -961,11 +1001,78 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
   </div>
 </div>
 
+
+
+  <!-- CTA LISTA ESPERA -->
+  <div class="section" style="max-width:640px">
+    <h2 class="section-title">🚀 Únete a la lista de espera</h2>
+    <div style="background:#dcfce7;border:2px solid #22c55e;border-radius:14px;padding:1rem 1.2rem;text-align:center;line-height:1.7;max-width:640px;margin:0 auto 1rem">
+      <div style="font-size:1.05rem;font-weight:800;color:#166534">🎁 PILOTO DICIEMBRE: 1 MES GRATIS</div>
+      <div style="font-size:.95rem;color:#14532d">Los primeros <strong>20 arrendadores + 20 arrendatarios</strong> obtienen <strong>1 mes gratis</strong> del plan que elijan.</div>
+      <div style="font-size:.85rem;color:#14532d;margin-top:.4rem">Después del piloto, precio de lanzamiento: Arrendador Pro $5.990 / Arrendatario Pro $2.990 hasta Marzo. Sin compromiso, puedes pedir que te borren cuando quieras, según Ley N° 21.719.</div>
+    </div>
+    <p class="section-sub">Sé de los primeros en acceder. Déjanos tus datos y te avisamos tu número de cupo por WhatsApp.</p>
+    <div class="form-card" style="margin-top:1.5rem;scroll-margin-top:20px">
+      <div id="espera-alert"></div>
+      <div class="row2">
+        <div>
+          <label>Tu nombre</label>
+          <input type="text" id="esp-nombre" placeholder="María González">
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="text" id="esp-email" placeholder="maria@email.com">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Teléfono (opcional)</label>
+          <input type="text" id="esp-tel" placeholder="+56 9 1234 5678">
+        </div>
+        <div>
+          <label>Soy</label>
+          <select id="esp-rol">
+            <option value="arrendador">🏠 Arrendador</option>
+            <option value="arrendatario">🔍 Arrendatario</option>
+            <option value="ambos">🤝 Ambos</option>
+          </select>
+        </div>
+      </div>
+      <label>Región</label>
+      <select id="esp-region" style="margin-bottom:.85rem">
+        <option value="XV Region">XV Región de Arica y Parinacota</option>
+        <option value="I Region">I Región de Tarapacá</option>
+        <option value="II Region">II Región de Antofagasta</option>
+        <option value="III Region">III Región de Atacama</option>
+        <option value="IV Region">IV Región de Coquimbo</option>
+        <option value="V Region" selected>V Región de Valparaíso</option>
+        <option value="RM">Región Metropolitana de Santiago</option>
+        <option value="VI Region">VI Región del Libertador Gral. Bernardo O'Higgins</option>
+        <option value="VII Region">VII Región del Maule</option>
+        <option value="VIII Region">VIII Región del Biobío</option>
+        <option value="IX Region">IX Región de La Araucanía</option>
+        <option value="XIV Region">XIV Región de Los Ríos</option>
+        <option value="X Region">X Región de Los Lagos</option>
+        <option value="XI Region">XI Región de Aysén del Gral. Carlos Ibáñez del Campo</option>
+        <option value="XII Region">XII Región de Magallanes y de la Antártica Chilena</option>
+      </select>
+      <input type="text" id="esp-comuna" placeholder="Comuna (ej: Quilpué)" style="margin-bottom:.85rem">
+      <div style="display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;line-height:1.6;margin-top:.8rem;text-align:left">
+        <input type="checkbox" id="esp-consent" style="margin-top:.25rem;flex-shrink:0;width:18px;height:18px">
+        <span>Acepto que Arriendo Confiable guarde mis datos de contacto para avisarme del Piloto Diciembre y de arriendos verificados. Puedo pedir que me borren cuando quiera, según Ley N° 21.719.</span>
+      </div>
+      <button class="btn btn-primary" id="esp-btn" onclick="registrarEspera()">
+        ✉️ Quiero ser de los primeros
+      </button>
+    </div>
+  </div>
+
+</div>
 <!-- FOOTER -->
 <footer class="footer">
   <strong>🏠 Arriendo Confiable</strong> · Más datos, menos riesgo. Tú decides con quién.<br>
   Un producto de <strong>AUMVEN</strong> · V Región de Chile 🇨🇱<br>
-  <span style="opacity:.6">Cobertura nacional · arriendoconfiable.cl</span><br>
+  <span style="opacity:.6">Cobertura nacional · aumven.cl/arriendo-confiable/</span><br>
   <a href="#" onclick="mostrarScreen('privacidad');return false" style="color:inherit;opacity:.8;text-decoration:underline;font-size:.8rem">Privacidad y eliminación de datos</a>
 </footer>
 
@@ -1041,51 +1148,31 @@ async function notificarWhatsApp(msg) {
 // LISTA DE ESPERA
 // ================================================================
 async function registrarEspera() {
+  var consent = document.getElementById('esp-consent');
+  if(consent && !consent.checked){ alert('Marca el cuadradito de aceptar que guardemos tus datos para unirte a la lista.'); showAlert('espera-alert', 'Marca el cuadradito de aceptar que guardemos tus datos para unirte a la lista.', 'error'); return; }
   var nombre = document.getElementById('esp-nombre').value.trim();
   var email = document.getElementById('esp-email').value.trim();
-  if(!nombre || !email) { showAlert('espera-alert', 'Por favor ingresa tu nombre y email.', 'error'); return; }
-
-  var btn = document.getElementById('esp-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="spinner"></span> Registrando...';
-
+  if(!nombre || !email) { alert('Por favor ingresa tu nombre y email.'); showAlert('espera-alert', 'Por favor ingresa tu nombre y email.', 'error'); return; }
   var rol = document.getElementById('esp-rol').value;
   var region = document.getElementById('esp-region').value;
-
+  var comunaEl = document.getElementById('esp-comuna');
+  var comuna = comunaEl ? comunaEl.value.trim() : '';
+  var tel = document.getElementById('esp-tel').value.trim();
+  var btn = document.getElementById('esp-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Registrando...';
+  // Intentar guardar en Supabase, pero si falla, igual seguir por WhatsApp
   try {
-    if(!sb) throw new Error('Supabase no inicializado — recarga la página');
-    var { error } = await sb.from('lista_espera').insert({
-      nombre: nombre,
-      email: email,
-      telefono: document.getElementById('esp-tel').value,
-      rol: rol,
-      region: region
-    });
-    if(error) throw error;
-
-    // Notificación WhatsApp al CEO
-    var rolLabel = {arrendador:'🏠 Arrendador', arrendatario:'🔍 Arrendatario', ambos:'🤝 Ambos'}[rol] || rol;
-    notificarWhatsApp(
-      '🏠 ARRIENDO CONFIABLE\n'
-      + '✅ Nuevo inscrito en lista de espera!\n'
-      + '👤 ' + nombre + '\n'
-      + '📧 ' + email + '\n'
-      + '📍 ' + region + '\n'
-      + '🎭 ' + rolLabel + '\n'
-      + '🕐 ' + new Date().toLocaleString('es-CL')
-    );
-
-    showAlert('espera-alert', '✅ ¡Listo! Estás en la lista. Te avisamos cuando lancemos.', 'success');
-    btn.innerHTML = '✅ ¡Ya estás en la lista!';
-    document.getElementById('esp-nombre').value = '';
-    document.getElementById('esp-email').value = '';
-    document.getElementById('esp-tel').value = '';
-  } catch(e) {
-    console.error('Error lista espera:', e);
-    showAlert('espera-alert', '❌ Error: ' + (e.message||e), 'error');
-    btn.disabled = false;
-    btn.innerHTML = '✉️ Quiero ser de los primeros';
-  }
+    if(sb){ await sb.from('lista_espera').insert({ nombre: nombre, email: email, telefono: tel, rol: rol, region: region, comuna: comuna }); }
+  } catch(e){ console.log('Supabase lista_espera no guardó, sigo por WhatsApp:', e); }
+  // Abrir WhatsApp con los datos, igual que Validación Express
+  var rolLabel = {arrendador:'Arrendador', arrendatario:'Arrendatario', ambos:'Ambos'}[rol] || rol;
+  var msg = 'Hola, quiero unirme a la Lista de Espera de Arriendo Confiable - PILOTO DICIEMBRE 1 MES GRATIS.\n\nNombre: '+nombre+'\nEmail: '+email+'\nTeléfono: '+tel+'\nSoy: '+rolLabel+'\nRegión: '+region+'\nComuna: '+comuna+'\n\nEntiendo que el Piloto Diciembre es 1 mes gratis para los primeros 20 arrendadores + 20 arrendatarios. Después, precio lanzamiento: Arrendador Pro $5.990 / Arrendatario Pro $2.990 hasta Marzo.\nAcepto que guarden mis datos para avisarme mi número de cupo. Puedo pedir que me borren cuando quiera, según Ley 21.719.';
+  window.open('https://wa.me/56931341245?text='+encodeURIComponent(msg),'_blank');
+  showAlert('espera-alert', '✅ ¡Listo! Estás en la lista. Se abrió tu WhatsApp con el mensaje ACTUALIZADO del Piloto Diciembre 1 mes gratis, envía el mensaje y te respondo con tu número de cupo.', 'success');
+  alert('✅ ¡Listo! Estás en la lista. Se abrió tu WhatsApp, envía el mensaje para confirmar tu cupo.');
+  btn.disabled = false;
+  btn.innerHTML = '✅ ¡Ya estás en la lista!';
 }
 
 // ================================================================
@@ -1165,7 +1252,7 @@ async function registrarUsuario() {
   var email = document.getElementById('reg-email').value.trim();
   var password = document.getElementById('reg-pass').value;
   if(!nombre || !email) { showAlert('reg-alert', 'Nombre y email son obligatorios.', 'error'); return; }
-  if(!rut || !validarRut(rut)) { showAlert('reg-alert', 'Ingresa un RUT válido (ej: 12.345.678-9).', 'error'); return; }
+  if(!rut || !validarRut(rut)) { showAlert('reg-alert', 'Ingresa un RUT válido (ej: 11.111.111-1).', 'error'); return; }
   if(!password || password.length < 6) { showAlert('reg-alert', 'La contraseña debe tener al menos 6 caracteres.', 'error'); return; }
   
 if(rolSeleccionado === 'arrendador') {
@@ -1476,7 +1563,7 @@ async function buscarRut() {
   var out = document.getElementById('bus-resultado');
   var btn = document.getElementById('bus-btn');
   var rut = document.getElementById('bus-rut').value.trim();
-  if(!validarRut(rut)) { out.innerHTML = '<div class="alert alert-error">Ingresa un RUT válido, por ejemplo 12.345.678-9.</div>'; return; }
+  if(!validarRut(rut)) { out.innerHTML = '<div class="alert alert-error">Ingresa un RUT válido, por ejemplo 11.111.111-1.</div>'; return; }
   if(!sb) { out.innerHTML = '<div class="alert alert-error">El servicio no está disponible por ahora.</div>'; return; }
   btn.disabled = true;
   out.innerHTML = '<div style="color:var(--mt);padding:.5rem">Buscando...</div>';
@@ -1487,7 +1574,7 @@ async function buscarRut() {
     var wa = 'https://wa.me/56931341245?text=Hola,%20quiero%20una%20Verificaci%C3%B3n%20Express%20antes%20de%20arrendar';
     if(!data.length) {
       out.innerHTML = '<div class="alert alert-info">No encontramos reportes con respaldo para este RUT. Esto no garantiza que la persona sea confiable: solo significa que no hay reportes con respaldo en nuestra base.</div>'
-        +'<a href="'+wa+'" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;border-radius:100px;padding:.7rem 1.3rem;font-weight:900;font-size:.88rem;text-decoration:none;margin-top:.4rem">📲 ¿Quieres que lo revisemos por ti en 24 h? Verificación Express</a>';
+        +'<a href="'+wa+'" target="_blank" style="display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;border-radius:100px;padding:.7rem 1.3rem;font-weight:900;font-size:.88rem;text-decoration:none;margin-top:.4rem">📲 ¿Quieres que lo revisemos por ti en máx. 2 horas? Validación Express</a>';
     } else {
       out.innerHTML = '<div class="alert alert-error">⚠️ Este RUT tiene '+data.length+' reporte'+(data.length>1?'s':'')+' con respaldo. Revisa antes de transferir.</div>'
         + data.map(cardReporte).join('')
@@ -1580,5 +1667,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
+
+
 </body>
 </html>
