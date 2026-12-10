@@ -5,11 +5,112 @@
     "pb1": "55000",
     "pb2": "70000",
     "pAltaDesde": "2026-12-11",
-    "pOfertaOn": "0",
-    "pOfertaNombre": "Pack oferta",
-    "pOfertaDesde": "",
-    "pOfertaHasta": "",
-    "p3": "230000"
+    "p3": "140000",
+    "p4": "0",
+    "pReserva": "50000",
+    "pGarantia": "80000",
+    "pAseo": "0",
+    "pOfertaOn": "1",
+    "pOfertaNombre": "BLACK DAY",
+    "pOfertaDesde": "2026-12-11",
+    "pOfertaHasta": "2026-12-14"
   },
-  "bloqueos": []
+  "bloqueos": [
+    {
+      "fecha": "2027-01-23",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-24",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-25",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-26",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-27",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-28",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-29",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-30",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-01-31",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-01",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-02",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-03",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-04",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-05",
+      "motivo": "Sra Marcela Tello Pizarro"
+    },
+    {
+      "fecha": "2027-02-18",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-19",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-20",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-21",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-22",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-23",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-24",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-25",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-26",
+      "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-27",
+      "motivo": "Patricia Quezada Tiznado"
+    }
+  ]
 }
