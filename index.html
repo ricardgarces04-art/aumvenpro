@@ -264,7 +264,10 @@ footer{border-top:1px solid rgba(124,58,237,.15);padding:2rem 1.5rem;
 .module-card--green:hover{border-color:rgba(16,185,129,.55);box-shadow:0 8px 32px rgba(16,185,129,.22)}
 .module-card--green .module-card__features li::before{color:#6ee7b7}
 .module-card__btn--green{background:linear-gradient(135deg,#047857,#10b981,#34d399);color:#fff;
-  box-shadow:0 4px 24px rgba(16,185,129,.35)}
+  box-shadow:0 4px 24px rgba(16,185,129,.35)}.module-card--gold{border-color:rgba(245,158,11,.30)}
+.module-card--gold:hover{border-color:rgba(245,158,11,.55);box-shadow:0 8px 32px rgba(245,158,11,.22)}
+.module-card--gold .module-card__features li::before{color:var(--gd)}
+.module-card__btn--gold{background:linear-gradient(135deg,#b45309,#f59e0b,#fbbf24);color:#1b1200;box-shadow:0 4px 24px rgba(245,158,11,.35)}
 
 /* ── CONTADOR DE VISITAS (oculto salvo ?stats=1) ── */
 .visit-count{display:none;font-size:.72rem;color:var(--mt);margin-bottom:.8rem}
@@ -382,7 +385,19 @@ footer{border-top:1px solid rgba(124,58,237,.15);padding:2rem 1.5rem;
         <span class="visit-count" data-pagina="arriendo-confiable"></span>
         <a href="/arriendo-confiable/" class="btn module-card__btn module-card__btn--green">Ver Arriendo Confiable</a>
       </div>
-      <!-- FIN TARJETA 4 -->
+      <!-- FIN TARJETA 4 --><!-- INICIO TARJETA FIACARD — Ordena tu fiado (acento dorado) -->
+<div class="module-card module-card--gold">
+  <div class="module-card__icon">📒</div>
+  <h3 class="module-card__title">FiaCard</h3>
+  <p class="module-card__subtitle">Diseñado para Almacenes y comercio de barrio que fían a sus clientes de confianza.</p>
+  <ul class="module-card__features">
+    <li>Ordena el fiado con tarjeta y código QR</li>
+    <li>Recordatorios de pago por WhatsApp</li>
+    <li>Tú decides a quién y cuánto fiar</li>
+  </ul>
+  <a href="https://fiacard.cl" target="_blank" rel="noopener" class="btn module-card__btn module-card__btn--gold">Ver FiaCard</a>
+</div>
+<!-- FIN TARJETA FIACARD -->
 
       <!-- INICIO TARJETA 3 FUTURA — Gestión Financiera y Boleta (estado: Coming Soon) -->
       <div class="module-card module-card--soon">
@@ -526,6 +541,12 @@ footer{border-top:1px solid rgba(124,58,237,.15);padding:2rem 1.5rem;
           <span class="eco-ico">💅</span>
           <div class="eco-name">AUMVEN Manicure</div>
           <div class="eco-desc" style="color:#fff;margin-top:8px;">Plataforma de agendamiento online 24/7. Diseñada para blindar la agenda de estéticas, manicuristas y home studios eliminando las pérdidas por clientas que te dejan plantada.</div>
+        </div>
+                <div class="eco-card" style="position:relative;">
+          <span class="eco-badge" style="background:#f59e0b;color:#1b1200;font-size:10px;padding:2px 6px;border-radius:4px;position:absolute;top:10px;right:10px;font-weight:bold;">PILOTO</span>
+          <span class="eco-ico">📒</span>
+          <div class="eco-name">FiaCard</div>
+          <div class="eco-desc" style="color:#fff;margin-top:8px;">Ordena el fiado de tu almacén con tarjeta QR y recordatorios de pago por WhatsApp. Tú decides a quién y cuánto fiar. <a href="https://fiacard.cl" target="_blank" rel="noopener" style="color:#fbbf24;font-weight:800;">Conoce FiaCard →</a></div>
         </div>
 
         <div class="eco-card soon" style="display:none">
