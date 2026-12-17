@@ -807,5 +807,32 @@ cargarDatosPublicos();
 </div>
 
 <script>if(window.location.hash==="#resena"){var f=document.getElementById("formResena"); if(f) f.style.display="block"; var c=document.getElementById("bloqueCerrado"); if(c) c.style.display="none";}</script
-  
+<!-- ── CONTADOR DE VISITAS (Supabase) ── -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const _sb = supabase.createClient(
+    'https://wfosczhszouukypsvasx.supabase.co',
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indmb3Njemhzem91dWt5cHN2YXN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3OTIxMDksImV4cCI6MjA5NjM2ODEwOX0.irw7oCErUA91KtCCRN1gDsHHl-0dl0niwEi6URWhFuY'
+  );
+
+  try {
+    if (!sessionStorage.getItem('v_tongoy')) {
+      sessionStorage.setItem('v_tongoy', '1');
+      _sb.rpc('sumar_visita', { p: 'tongoy' });
+    }
+  } catch (e) {}
+
+  if (new URLSearchParams(location.search).get('stats') === '1') {
+    document.body.classList.add('stats-on');
+    _sb.from('visitas_landing').select('pagina,visitas').then(({ data }) => {
+      (data || []).forEach(r => {
+        document.querySelectorAll('[data-pagina="' + r.pagina + '"]').forEach(el => {
+          el.textContent = '👁 ' + r.visitas + ' visitas';
+        });
+      });
+    });
+  }
+</script>
+  <div data-pagina="tongoy" style="text-align:center;padding:12px;font-weight:bold"></div>
+ 
 </body></html>
