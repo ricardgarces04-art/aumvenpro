@@ -818,7 +818,9 @@ cargarDatosPublicos();
   try {
     if (!sessionStorage.getItem('v_tongoy')) {
       sessionStorage.setItem('v_tongoy', '1');
-      _sb.rpc('sumar_visita', { p: 'tongoy' });
+      _sb.rpc('sumar_visita', { p: 'tongoy' }).then(function(r){
+  document.body.insertAdjacentHTML('beforeend','<div style="background:red;color:white;padding:12px;text-align:center">'+(r.error ? r.error.message : 'OK visita contada')+'</div>');
+});
     }
   } catch (e) {}
 
