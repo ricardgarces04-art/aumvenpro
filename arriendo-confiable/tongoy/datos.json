@@ -5,15 +5,15 @@
     "pb1": "55000",
     "pb2": "70000",
     "pAltaDesde": "2026-12-11",
-    "p3": "140000",
+    "p3": "180000",
     "p4": "0",
-    "pReserva": "50000",
+    "pReserva": "72000",
     "pGarantia": "80000",
     "pAseo": "0",
     "pOfertaOn": "1",
-    "pOfertaNombre": "DESCANSO ANTES DE NAVIDAD",
-    "pOfertaDesde": "2026-12-17",
-    "pOfertaHasta": "2026-12-20"
+    "pOfertaNombre": "NAVIDAD EN TONGOY",
+    "pOfertaDesde": "2026-12-24",
+    "pOfertaHasta": "2026-12-27"
   },
   "bloqueos": [
     {
