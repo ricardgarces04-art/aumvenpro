@@ -5,15 +5,15 @@
     "pb1": "55000",
     "pb2": "70000",
     "pAltaDesde": "2026-12-11",
-    "p3": "120000",
-    "p4": "0",
-    "pReserva": "48000",
+    "p3": "350000",
+    "p4": "",
+    "pReserva": "140000",
     "pGarantia": "80000",
     "pAseo": "0",
     "pOfertaOn": "1",
-    "pOfertaNombre": "ESCAPADA  TONGOY ",
-    "pOfertaDesde": "2026-12-26",
-    "pOfertaHasta": "2026-12-28"
+    "pOfertaNombre": "AÑO NUEVO ",
+    "pOfertaDesde": "2026-12-30",
+    "pOfertaHasta": "2027-01-04"
   },
   "bloqueos": [
     {
