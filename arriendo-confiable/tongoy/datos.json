@@ -6,7 +6,7 @@
     "pb2": "70000",
     "pAltaDesde": "2026-12-11",
     "p3": "350000",
-    "p4": "",
+    "p4": "0",
     "pReserva": "140000",
     "pGarantia": "80000",
     "pAseo": "0",
@@ -78,7 +78,7 @@
     },
     {
       "fecha": "2027-02-07",
-     "motivo": "Sr. Ricardo Leyton"
+      "motivo": "Sr. Ricardo Leyton"
     },
     {
       "fecha": "2027-02-18",
