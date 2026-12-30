@@ -15,7 +15,14 @@
     "pOfertaDesde": "2026-12-17",
     "pOfertaHasta": "2026-12-20"
   },
-  "bloqueos": [
+  "bloqueos": [    {
+      "fecha": "2027-01-01",
+      "motivo": "Sr. Jaime Jofré Rivera"
+    },
+    {
+      "fecha": "2027-01-02",
+      "motivo": "Sr. Jaime Jofré Rivera"
+    },
     {
       "fecha": "2027-01-30",
       "motivo": "Sra Marcela Tello Pizarro"
@@ -94,7 +101,7 @@
     },
     {
       "fecha": "2027-02-08",
-      "motivo": "🔒 Reservado"
+      "motivo": "Sr. Ricardo Leyton"
     }
   ]
 }
