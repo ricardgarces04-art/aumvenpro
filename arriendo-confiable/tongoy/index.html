@@ -268,10 +268,8 @@ async function syncBloqueosFromSupabase(){
       }
     });
     if(lista.length>0){
-      const locales = JSON.parse(localStorage.getItem('bloqueosTongoyV1')||'[]');
-      const map={}; locales.concat(lista).forEach(b=>{ map[b.fecha]=b; });
-      const merged=Object.values(map).sort((a,b)=> a.fecha.localeCompare(b.fecha));
-      localStorage.setItem('bloqueosTongoyV1', JSON.stringify(merged));
+      const merged = lista.slice().sort((a,b)=> a.fecha.localeCompare(b.fecha));
+localStorage.removeItem('bloqueosTongoyV1');
       try{renderBloqueos(); render();}catch(e){}
     }
   }catch(e){ console.log('sync bloqueos', e); }
