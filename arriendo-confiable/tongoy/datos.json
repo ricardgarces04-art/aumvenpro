@@ -5,20 +5,17 @@
     "pb1": "55000",
     "pb2": "70000",
     "pAltaDesde": "2026-12-11",
-    "p3": "350000",
+    "p3": "140000",
     "p4": "0",
-    "pReserva": "140000",
+    "pReserva": "50000",
     "pGarantia": "80000",
     "pAseo": "0",
-    "pOfertaOn": "0",
-    "pOfertaNombre": "AÑO NUEVO ",
-    "pOfertaDesde": "2026-12-30",
-    "pOfertaHasta": "2027-01-04"
+    "pOfertaOn": "1",
+    "pOfertaNombre": "DESCANSO ANTES DE NAVIDAD",
+    "pOfertaDesde": "2026-12-17",
+    "pOfertaHasta": "2026-12-20"
   },
   "bloqueos": [
-    
-     
-   
     {
       "fecha": "2027-01-30",
       "motivo": "Sra Marcela Tello Pizarro"
@@ -94,6 +91,10 @@
     {
       "fecha": "2027-02-27",
       "motivo": "Patricia Quezada Tiznado"
+    },
+    {
+      "fecha": "2027-02-08",
+      "motivo": "🔒 Reservado"
     }
   ]
 }
